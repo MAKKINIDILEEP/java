@@ -1,0 +1,66 @@
+// Collection Framework demo: ArrayList, LinkedList, HashMap, HashSet, TreeMap, TreeSet
+import java.util.*;
+
+public class CollectionsDemo {
+
+    public static void main(String[] args) {
+
+        // --- ArrayList — dynamic array, allows duplicates, ordered ---
+        System.out.println("=== ArrayList ===");
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Banana");
+        list.add("Apple");
+        list.add("Mango");
+        list.add("Apple");   // duplicate allowed
+        System.out.println(list);
+        list.remove("Apple");
+        System.out.println("After remove: " + list);
+
+        // --- LinkedList — doubly linked, can be used as queue/stack too ---
+        System.out.println("\n=== LinkedList ===");
+        LinkedList<Integer> ll = new LinkedList<>();
+        ll.add(10); ll.add(20); ll.add(30);
+        ll.addFirst(5);
+        ll.addLast(40);
+        System.out.println(ll);
+
+        // --- HashMap — key-value pairs, unordered ---
+        System.out.println("\n=== HashMap ===");
+        HashMap<String, Integer> map = new HashMap<>();
+        map.put("Alice", 85);
+        map.put("Bob",   92);
+        map.put("Charlie", 78);
+        System.out.println(map);
+        System.out.println("Bob's score: " + map.get("Bob"));
+        for (Map.Entry<String, Integer> e : map.entrySet())
+            System.out.println(e.getKey() + " -> " + e.getValue());
+
+        // --- TreeMap — sorted by key ---
+        System.out.println("\n=== TreeMap (sorted) ===");
+        TreeMap<String, Integer> tmap = new TreeMap<>(map);
+        System.out.println(tmap);
+
+        // --- HashSet — no duplicates, unordered ---
+        System.out.println("\n=== HashSet ===");
+        HashSet<Integer> hset = new HashSet<>();
+        hset.add(3); hset.add(1); hset.add(2); hset.add(1);  // duplicate 1
+        System.out.println(hset);
+
+        // --- TreeSet — no duplicates, sorted ---
+        System.out.println("\n=== TreeSet (sorted) ===");
+        TreeSet<Integer> tset = new TreeSet<>(hset);
+        System.out.println(tset);
+
+        // --- Iterator ---
+        System.out.println("\n=== Iterator ===");
+        Iterator<String> it = list.iterator();
+        while (it.hasNext())
+            System.out.println(it.next());
+
+        // --- Comparator — custom sort ---
+        System.out.println("\n=== Custom Sort with Comparator ===");
+        ArrayList<String> fruits = new ArrayList<>(Arrays.asList("Banana","Apple","Mango","Cherry"));
+        fruits.sort(Comparator.comparingInt(String::length));  // sort by length
+        System.out.println(fruits);
+    }
+}
